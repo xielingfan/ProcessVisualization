@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>环节：{{ .Stage.Name }}</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: .3rem; }
+a { color: #0a66c2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; margin: .4rem 0 0; }
+th, td { border: 1px solid #d0d7de; padding: .4rem .6rem; text-align: left; }
+th { background: #f4f6f8; width: 8rem; }
+.crumb { color: #666; margin-bottom: 1rem; font-size: .9em; }
+.item { position: relative; padding: 1rem 1.2rem; border: 1px solid #e1e4e8; border-radius: 8px; margin: 1rem 0; background: #fafbfc; }
+.item h3 { margin: 0 0 .6rem 0; }
+.order { display: inline-block; background: #0a66c2; color: #fff; padding: .1rem .55rem; border-radius: 4px; margin-right: .5rem; font-size: .9em; }
+.back { color: #666; }
+.meta { color: #888; font-size: .8em; font-weight: normal; }
+.hover-hint { color: #0a66c2; font-size: .8em; margin-left: .4rem; }
+.rest-popover {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  left: 1rem; right: 1rem; top: calc(100% - .5rem);
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: .6rem .8rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+.rest-popover h4 { margin: 0 0 .4rem 0; font-size: .9em; color: #555; }
+.item:hover .rest-popover { display: block; }
+</style>
+</head>
+<body>
+{{ $base := printf "/users/%s/records/%s" .User.ID .Record.ID }}
+<div class="crumb">
+  <a href="/">首页</a> /
+  <a href="/users/{{ .User.ID }}">#{{ .User.ID }}</a> /
+  <a href="{{ $base }}">#{{ .Record.ID }}</a> /
+  {{ .Stage.Name }}
+</div>
+<h1>环节：{{ .Stage.Name }} <span class="meta">#{{ .Stage.ID }}</span></h1>
+<p>按顺序共 {{ len .Items }} 项内容（默认仅展示核心字段，悬停查看其余信息）：</p>
+
+{{ range $item := .Items }}
+  <div class="item">
+    <h3>
+      <span class="order">顺序 {{ $item.Order }}</span>
+      <a href="{{ $base }}/contents/{{ $item.ContentID }}">#{{ $item.ContentID }}</a>
+    </h3>
+    {{ $core := coreKeys $item.Info }}
+    {{ $rest := restKeys $item.Info }}
+    {{ if $core }}
+    <table>
+      <tr><th>字段</th><th>值</th></tr>
+      {{ range $k := $core }}
+        <tr><td>{{ $k }}</td><td>{{ index $item.Info $k }}</td></tr>
+      {{ end }}
+    </table>
+    {{ else }}
+      <p class="back">（核心字段为空）</p>
+    {{ end }}
+    {{ if $rest }}
+      <p class="hover-hint">悬停查看其余 {{ len $rest }} 项 →</p>
+      <div class="rest-popover">
+        <h4>其余信息</h4>
+        <table>
+          <tr><th>字段</th><th>值</th></tr>
+          {{ range $k := $rest }}
+            <tr><td>{{ $k }}</td><td>{{ index $item.Info $k }}</td></tr>
+          {{ end }}
+        </table>
+      </div>
+    {{ end }}
+  </div>
+{{ else }}
+  <p class="back">（此环节暂无内容）</p>
+{{ end }}
+</body>
+</html>

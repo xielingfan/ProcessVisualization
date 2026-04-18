@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>按用户 ID 搜索</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: .3rem; }
+.search { display: flex; gap: .5rem; margin-top: 1.5rem; }
+.search input { flex: 1; padding: .55rem .7rem; font-size: 1rem; border: 1px solid #d0d7de; border-radius: 6px; }
+.search button { padding: .55rem 1.2rem; font-size: 1rem; background: #0a66c2; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+.search button:hover { background: #084d93; }
+.muted { color: #777; font-size: .9em; }
+.error { margin-top: 1rem; padding: .6rem .8rem; background: #ffeaea; color: #c53030; border-left: 3px solid #c53030; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>按用户 ID 搜索</h1>
+<p class="muted">输入用户 ID 查看其所有记录。</p>
+<form class="search" action="/search" method="get">
+  <input name="uid" placeholder="例如 u1" required autofocus>
+  <button type="submit">搜索</button>
+</form>
+{{ if .NotFound }}
+  <div class="error">未找到用户 <strong>#{{ .NotFound }}</strong></div>
+{{ end }}
+</body>
+</html>

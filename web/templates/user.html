@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>用户：#{{ .User.ID }}</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: .3rem; }
+a { color: #0a66c2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.crumb { color: #666; margin-bottom: 1rem; font-size: .9em; }
+.card { display: inline-block; min-width: 220px; padding: .7rem 1rem; margin: .3rem; background: #f4f6f8; border-radius: 6px; border: 1px solid #e1e4e8; vertical-align: top; }
+.card strong { font-size: 1.05em; }
+.muted { color: #777; font-size: .9em; }
+.meta { color: #888; font-size: .8em; font-weight: normal; }
+</style>
+</head>
+<body>
+<div class="crumb"><a href="/">首页</a> / #{{ .User.ID }}</div>
+<h1>用户：#{{ .User.ID }}</h1>
+
+<h2>所有记录（{{ len .Records }}）</h2>
+<div>
+{{ range .Records }}
+  <a class="card" href="/users/{{ $.User.ID }}/records/{{ .ID }}">
+    <div><strong>#{{ .ID }}</strong></div>
+    <div class="muted">{{ len .Stages }} 个环节</div>
+  </a>
+{{ else }}
+  <p class="muted">（无）</p>
+{{ end }}
+</div>
+</body>
+</html>
